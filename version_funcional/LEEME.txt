@@ -1,0 +1,17 @@
+﻿NIVEL DE BATERIA PS - VERSION FUNCIONAL
+
+USO
+- Ejecuta NivelBateriaPS.exe. No necesita instalacion.
+- Muestra los mandos DualSense conectados por USB o Bluetooth con su porcentaje.
+- Arrastra el widget con el raton. Clic derecho: menu (ajustes de Bluetooth, salir).
+- Para llevarlo a otro PC solo hace falta NivelBateriaPS.exe.
+
+CODIGO
+- codigo\NivelBateriaPS.cs es el fuente completo (C#, sin dependencias).
+- Compilar con: csc /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll NivelBateriaPS.cs
+- Autoprueba: NivelBateriaPS.exe --test (sin mandos, solo comprueba el lector de reportes).
+
+LIMITACIONES
+- DualShock 4 y DualSense Edge: soportados en el codigo pero sin probar con hardware real.
+- Bluetooth: el mando debe enviar el reporte extendido (0x31). Si un mando muestra "Bateria no disponible", reconectalo.
+- Registro de depuracion en %TEMP%\NivelBateriaPS.log.
