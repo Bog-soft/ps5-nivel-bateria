@@ -123,10 +123,10 @@ LIMITACIONES
   al principal Windows puede escalar el widget por bitmap.
 - Registro de depuración en %TEMP%\NivelBateriaPS.log.
 
-SMARTSCREEN DE WINDOWS
+WINDOWS SMARTSCREEN
 - Al ejecutar NivelBateriaPS.exe por primera vez, Windows SmartScreen puede mostrar
-  Windows protegio su PC por no estar firmado digitalmente. Pulsa Mas informacion ->
-  Ejecutar de todas formas. El codigo fuente completo esta en
+  "Windows protegió su PC" por no estar firmado digitalmente. Pulsa «Más información ->
+  Ejecutar de todas formas». El código fuente está disponible para revisar en
   Complemento\NivelBateriaPS.cs para que puedas revisarlo.
 - SHA256 de NivelBateriaPS.exe (v1.0):
   EA064E20082279F992AD13AB4E0F83DFEF55FB6F7F4793A24BE14930381407A2
