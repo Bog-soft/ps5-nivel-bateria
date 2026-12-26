@@ -1,4 +1,4 @@
-# Battery Level PS4/PS5
+# BATTLEVEL PS4/5
 
 Widget de escritorio para Windows que muestra el porcentaje de batería de los mandos de PS4 y PS5 (DualSense, DualSense Edge y DualShock 4) conectados por USB o Bluetooth.
 
