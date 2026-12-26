@@ -1,4 +1,4 @@
-# BATTLEVEL PS4/5
+# PlayStation-Battery-MonitorW11
 
 Widget de escritorio para Windows que muestra el porcentaje de batería de los mandos de PS4 y PS5 (DualSense, DualSense Edge y DualShock 4) conectados por USB o Bluetooth.
 
@@ -119,3 +119,7 @@ Los modos demo no tocan HID, no arrancan el sondeo y no escriben nada en `%APPDA
 - **Pendiente de prueba en vivo con mando PS5**: no hay ningún DualSense/DualSense Edge físico en esta máquina. Las rutas PS5 (PID `0x0CE6` DualSense y `0x0DF2` DualSense Edge, parser de batería, etiquetado de conexión Bluetooth, MAC por padre BTHENUM/feature 0x09 y apagado por feature report 0x08 con CRC32) están cubiertas por código y autopruebas sintéticas (`--test`); la prueba en vivo queda pendiente de que se conecte un DualSense/Edge. DualShock 4 por USB tampoco se ha probado con hardware real.
 - **Mismo usuario de Windows**: el apagado rápido por Bluetooth usa la radio Bluetooth de la sesión del usuario que ejecuta la aplicación, así que el mando debe estar emparejado y conectado por Bluetooth en ese mismo usuario de Windows. Los mandos conectados solo por USB no muestran el botón de apagado.
 - **Requisitos**: Windows con .NET Framework 4.x (incluido en Windows 10/11).
+
+## License
+
+[MIT](LICENSE)
