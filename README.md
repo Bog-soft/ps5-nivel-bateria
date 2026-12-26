@@ -6,22 +6,22 @@ Estética inspirada en PlayStation 5 (halo azul, barra de luz inferior, símbolo
 
 ## Capturas
 
-![Tema Medianoche](capturas/midnight_demo.png)
-![Tema Plata](capturas/silver_demo.png)
-![Estado vacío](capturas/midnight_empty.png)
-![Selector de color](capturas/midnight_picker.png)
-![Con mando real](capturas/midnight_live.png)
+![Tema Medianoche](Complemento/capturas/midnight_demo.png)
+![Tema Plata](Complemento/capturas/silver_demo.png)
+![Estado vacío](Complemento/capturas/midnight_empty.png)
+![Selector de color](Complemento/capturas/midnight_picker.png)
+![Con mando real](Complemento/capturas/midnight_live.png)
 
-Más capturas en `capturas\`:
+Más capturas en `Complemento\capturas\`:
 
-![Tema Medianoche con 4 mandos](capturas/midnight_full.png)
-![Tema Plata con 4 mandos](capturas/silver_full.png)
-![Estado vacío en tema Plata](capturas/silver_empty.png)
-![Selector de color en tema Plata](capturas/silver_picker.png)
-![Pulsación larga del botón de apagado (Medianoche)](capturas/midnight_hold.png)
-![Explosión del botón de apagado (Medianoche)](capturas/midnight_explode.png)
-![Pulsación larga del botón de apagado (Plata)](capturas/silver_hold.png)
-![Explosión del botón de apagado (Plata)](capturas/silver_explode.png)
+![Tema Medianoche con 4 mandos](Complemento/capturas/midnight_full.png)
+![Tema Plata con 4 mandos](Complemento/capturas/silver_full.png)
+![Estado vacío en tema Plata](Complemento/capturas/silver_empty.png)
+![Selector de color en tema Plata](Complemento/capturas/silver_picker.png)
+![Pulsación larga del botón de apagado (Medianoche)](Complemento/capturas/midnight_hold.png)
+![Explosión del botón de apagado (Medianoche)](Complemento/capturas/midnight_explode.png)
+![Pulsación larga del botón de apagado (Plata)](Complemento/capturas/silver_hold.png)
+![Explosión del botón de apagado (Plata)](Complemento/capturas/silver_explode.png)
 
 ## Características
 
@@ -34,7 +34,7 @@ Más capturas en `capturas\`:
 - **Apagado rápido** del mando desde su propia ficha (solo si tiene conexión Bluetooth): pulsa y mantén ~0,8 s; el botón se hincha, explota y apaga el mando.
 - **Iniciar con Windows**: arranque automático opcional desde el menú contextual.
 - Sin instalación ni dependencias: solo .NET Framework 4.x (`System.Windows.Forms`, `System.Drawing` y `Microsoft.Win32`).
-- **Un solo archivo C#**: `NivelBateriaPS.cs`.
+- **Un solo archivo C#**: `Complemento/NivelBateriaPS.cs`.
 - Icono propio en la aplicación y en la bandeja del sistema, con menú contextual y autoprueba integrada.
 
 ## Uso
@@ -74,13 +74,13 @@ En modo demo no se toca HID: la animación y el apagado se simulan y solo se esc
 
 ## Compilar
 
-Desde esta carpeta, con el compilador de C# de .NET Framework 4.x:
+Desde la raíz del repositorio, con el compilador de C# de .NET Framework 4.x:
 
 ```
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /win32icon:PS5.ico /resource:PS5.ico,PS5.ico /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:NivelBateriaPS.exe NivelBateriaPS.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /win32icon:Complemento\PS5.ico /resource:Complemento\PS5.ico,PS5.ico /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:NivelBateriaPS.exe Complemento\NivelBateriaPS.cs
 ```
 
-`/win32icon` y `/resource` son necesarios para el icono de la bandeja y el dibujo del mando del estado vacío.
+`/win32icon` y `/resource` apuntan a `Complemento\PS5.ico` y son necesarios para el icono de la bandeja y el dibujo del mando del estado vacío.
 
 ## Pruebas
 
@@ -103,12 +103,12 @@ Los modos demo no tocan HID, no arrancan el sondeo y no escriben nada en `%APPDA
 
 | Archivo | Descripción |
 | --- | --- |
-| `NivelBateriaPS.cs` | Fuente completo en C# (sin dependencias externas). |
-| `NivelBateriaPS.exe` | Aplicación compilada lista para ejecutar. |
-| `PS5.ico` | Icono de la aplicación, de la bandeja y del estado vacío. |
-| `LEEME.txt` | Notas de uso en texto plano. |
+| `Complemento/NivelBateriaPS.cs` | Fuente completo en C# (sin dependencias externas). |
+| `NivelBateriaPS.exe` | Aplicación compilada lista para ejecutar (raíz). |
+| `Complemento/PS5.ico` | Icono de la aplicación, de la bandeja y del estado vacío. |
+| `Complemento/LEEME.txt` | Notas de uso en texto plano. |
 | `README.md` | Esta documentación. |
-| `capturas\` | Capturas de pantalla de los temas y estados. |
+| `Complemento\capturas\` | Capturas de pantalla de los temas y estados. |
 
 ## Limitaciones
 

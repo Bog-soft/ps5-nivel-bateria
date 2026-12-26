@@ -63,7 +63,7 @@ MODO DEMO Y PRUEBAS VISUALES
 - En modo demo no se toca HID (no se llama a HidManager.Sync ni se arranca el sondeo) y no se
   guarda posición, ni colores, ni tema: no se escribe nada en %APPDATA%\NivelBateriaPS.
   El widget ignora la posición guardada y se coloca abajo a la derecha (margen de 16 px).
-- Las capturas de las variantes están en la carpeta capturas\ :
+- Las capturas de las variantes están en Complemento\capturas\ :
     midnight_demo.png, silver_demo.png, midnight_full.png, silver_full.png,
     midnight_empty.png, silver_empty.png, midnight_picker.png, silver_picker.png,
     midnight_hold.png, midnight_explode.png, silver_hold.png, silver_explode.png
@@ -94,13 +94,13 @@ USO NORMAL
 CÓDIGO
 - NivelBateriaPS.cs es el fuente completo (C#, sin dependencias externas; solo
   System.Windows.Forms, System.Drawing y Microsoft.Win32 de mscorlib).
-- Compilar desde esta carpeta con:
-  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /win32icon:PS5.ico /resource:PS5.ico,PS5.ico /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:NivelBateriaPS.exe NivelBateriaPS.cs
+- Desde la carpeta raiz del repositorio, compilar con:
+  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /win32icon:Complemento\PS5.ico /resource:Complemento\PS5.ico,PS5.ico /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:NivelBateriaPS.exe Complemento\NivelBateriaPS.cs
   (sin /win32icon y /resource se pierden el icono de bandeja y el dibujo del mando del estado vacío).
 - Autoprueba: NivelBateriaPS.exe --test (35 pruebas; debe terminar con AUTOPRUEBA OK)
 - Diagnóstico de interfaces HID: NivelBateriaPS.exe --list
 - Esta carpeta (Battery Level PS4-PS5 Final) es la versión final renovada PS5 + macOS/Apple,
-  lista para publicar en GitHub. Incluye README.md con la documentación y las capturas.
+  lista para publicar en GitHub. Incluye README.md en la raíz con la documentación y las capturas en Complemento\capturas\.
 
 LIMITACIONES
 - Hardware probado: DualShock 4 por Bluetooth en Windows 11 (PID 05C4), incluido el apagado
