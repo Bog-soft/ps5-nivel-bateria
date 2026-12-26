@@ -122,7 +122,7 @@ Los modos demo no tocan HID, no arrancan el sondeo y no escriben nada en `%APPDA
 
 ## Windows SmartScreen
 
-Windows SmartScreen may show a warning the first time you run the .exe because it is not code-signed: **More info -> Run anyway**. The full source code is available to review in `Complemento/NivelBateriaPS.cs`.
+Windows SmartScreen may show a warning the first time you run the .exe because it is not code-signed; choose **More info -> Run anyway**. The full source code is available to review in `Complemento/NivelBateriaPS.cs`.
 
 SHA256 of `NivelBateriaPS.exe` (v1.0): `EA064E20082279F992AD13AB4E0F83DFEF55FB6F7F4793A24BE14930381407A2`
 
