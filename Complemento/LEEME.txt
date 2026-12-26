@@ -78,7 +78,7 @@ USO NORMAL
 - La MAC se lee del dispositivo Bluetooth padre (o del feature report por USB), así el mismo
   mando por USB y Bluetooth se muestra una sola vez y recuerda su color.
 - Arrastra el widget con el ratón. Clic sin arrastrar lo oculta; doble clic en la bandeja lo
-  muestra. Clic derecho: menú (Mostrar / ocultar, Color del mando, Abrir ajustes de Bluetooth,
+  muestra. Clic derecho: menú (pasa el ratón por cada opción para leer su descripción):`n  Mostrar / ocultar, Color del mando, Abrir ajustes de Bluetooth,
   Tema claro (Plata), Iniciar con Windows, Salir).
 - El botón circular de encendido de cada ficha (solo si el mando está conectado por Bluetooth)
   inicia el apagado: mantén pulsado ~0,8 s para que el botón se hinche, explote y apague el

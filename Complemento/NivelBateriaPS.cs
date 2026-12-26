@@ -2131,6 +2131,18 @@ namespace NivelBateriaPS
         private long _powerHoldStartTicks;
         private readonly System.Windows.Forms.Timer _animTimer = new System.Windows.Forms.Timer();
         private readonly List<PowerBurst> _bursts = new List<PowerBurst>();
+        // Descripciones del menu contextual: ToolTip manual para poder colocarlas a la
+        // izquierda del menu (el tooltip nativo de ToolStrip se corta junto al borde derecho).
+        private readonly ToolTip _menuToolTip = new ToolTip
+        {
+            AutoPopDelay = 8000,
+            InitialDelay = 350,
+            ReshowDelay = 150,
+            ShowAlways = true,
+            UseFading = false
+        };
+        private ToolStripMenuItem _activeToolTipItem;
+        private string _activeToolTipText;
 
         // Explosion del boton de apagado: posicion X en diseno y distancia al borde inferior
         // (para que siga en el mismo sitio en pantalla aunque el widget cambie de alto al
@@ -2241,6 +2253,7 @@ namespace NivelBateriaPS
                 _manager.Dispose();
                 _tray.Visible = false;
                 _tray.Dispose();
+                _menuToolTip.Dispose();
             };
         }
 
@@ -2318,18 +2331,75 @@ namespace NivelBateriaPS
             return true;
         }
 
+        // ToolStrip muestra ToolTipText por si solo, pero lo dibuja a la derecha del raton:
+        // junto al borde derecho de la pantalla se corta. Mostramos el mismo texto con un
+        // ToolTip posicionado a la izquierda del menu y suprimimos el nativo solo mientras
+        // el puntero esta sobre el item, sin duplicados ni perdida de ToolTipText.
+        private void AttachMenuToolTips(ToolStrip strip)
+        {
+            if (strip == null || strip.Tag is string) return;
+            strip.Tag = "tooltips-attached";
+            strip.MouseMove += delegate(object sender, MouseEventArgs e)
+            {
+                UpdateMenuToolTip(strip, e.Location);
+            };
+            strip.MouseLeave += delegate
+            {
+                HideMenuToolTip(strip);
+            };
+            strip.MouseDown += delegate
+            {
+                HideMenuToolTip(strip);
+            };
+        }
+
+        private void UpdateMenuToolTip(ToolStrip strip, Point clientPoint)
+        {
+            ToolStripItem hovered = strip.GetItemAt(clientPoint);
+            ToolStripMenuItem item = hovered as ToolStripMenuItem;
+            if (item == null || !item.Visible || string.IsNullOrEmpty(item.ToolTipText))
+            {
+                HideMenuToolTip(strip);
+                return;
+            }
+            if (item == _activeToolTipItem) return;
+            HideMenuToolTip(strip);
+            // Suprime el tooltip nativo de ToolStrip mientras se muestra este.
+            _activeToolTipText = item.ToolTipText;
+            _activeToolTipItem = item;
+            item.ToolTipText = "";
+            // A la izquierda del puntero: el menu suele abrirse pegado al borde derecho.
+            int x = clientPoint.X - 390;
+            int y = clientPoint.Y + 20;
+            _menuToolTip.Show(_activeToolTipText, strip, new Point(x, y));
+        }
+
+        private void HideMenuToolTip(ToolStrip strip)
+        {
+            _menuToolTip.Hide(strip);
+            if (_activeToolTipItem != null)
+            {
+                _activeToolTipItem.ToolTipText = _activeToolTipText;
+                _activeToolTipItem = null;
+                _activeToolTipText = null;
+            }
+        }
+
         private ContextMenuStrip BuildMenu()
         {
             var menu = new ContextMenuStrip();
             var toggle = new ToolStripMenuItem("Mostrar / ocultar");
+            toggle.ToolTipText = "Muestra el widget si est\u00E1 oculto, o lo oculta dej\u00E1ndolo en la bandeja. Tambi\u00E9n puedes hacer clic sobre el widget para ocultarlo y doble clic en el icono de la bandeja para mostrarlo.";
             toggle.Click += delegate { Visible = !Visible; };
             var bluetooth = new ToolStripMenuItem("Abrir ajustes de Bluetooth");
+            bluetooth.ToolTipText = "Abre la configuraci\u00F3n de Bluetooth de Windows para emparejar o reconectar mandos.";
             bluetooth.Click += delegate
             {
                 try { System.Diagnostics.Process.Start("ms-settings:bluetooth"); }
                 catch { }
             };
             var themeItem = new ToolStripMenuItem("Tema claro (Plata)");
+            themeItem.ToolTipText = "Alterna entre el tema oscuro \u00ABMedianoche\u00BB (estilo PS5) y el tema claro \u00ABPlata\u00BB (estilo MacBook/Apple). Se guarda para la pr\u00F3xima vez.";
             themeItem.Checked = (_theme.Key == WidgetTheme.Silver.Key);
             themeItem.Click += delegate
             {
@@ -2338,12 +2408,14 @@ namespace NivelBateriaPS
                 ApplyTheme(next);
             };
             // Arranque con Windows: marca si HKCU\...\Run\NivelBateriaPS coincide con este exe.
-            // En modo demo se deshabilita para no escribir en el registro.
+            // En modo demo el clic no toca el registro, pero el item queda activo para que
+            // tambien se pueda leer su descripcion al pasar el raton.
             var startupItem = new ToolStripMenuItem("Iniciar con Windows");
+            startupItem.ToolTipText = "Al marcarlo, la app se a\u00F1ade a Inicio de Windows y arrancar\u00E1 autom\u00E1ticamente al iniciar sesi\u00F3n. Al desmarcarlo se quita.";
             startupItem.Checked = StartupStore.IsEnabled();
-            startupItem.Enabled = !Program.DemoMode;
             startupItem.Click += delegate
             {
+                if (Program.DemoMode) return;
                 bool enable = !StartupStore.IsEnabled();
                 bool ok = StartupStore.SetEnabled(enable);
                 HidReader.Log("Iniciar con Windows: " + (enable ? "activado" : "desactivado") + " ok=" + ok);
@@ -2351,9 +2423,11 @@ namespace NivelBateriaPS
                 ContextMenuStrip = BuildMenu();
             };
             var exit = new ToolStripMenuItem("Salir");
+            exit.ToolTipText = "Cierra la aplicaci\u00F3n y retira el icono de la bandeja.";
             exit.Click += delegate { Close(); };
             menu.Items.Add(toggle);
             var colorMenu = new ToolStripMenuItem("Color del mando");
+            colorMenu.ToolTipText = "Elige el color de carcasa de cada mando para distinguirlo en el widget y en la barra de bater\u00EDa. Se recuerda por MAC.";
             colorMenu.DropDownOpening += delegate
             {
                 colorMenu.DropDownItems.Clear();
@@ -2361,6 +2435,7 @@ namespace NivelBateriaPS
                 {
                     var none = new ToolStripMenuItem("(sin mandos conectados)");
                     none.Enabled = false;
+                    none.ToolTipText = "Conecta un mando por Bluetooth o USB para poder elegir su color.";
                     colorMenu.DropDownItems.Add(none);
                 }
                 foreach (ControllerInfo c in _controllers)
@@ -2368,9 +2443,11 @@ namespace NivelBateriaPS
                     ControllerInfo captured = c;
                     string label = c.Name + (string.IsNullOrEmpty(c.ColorName) ? "" : " \u00B7 " + c.ColorName);
                     var item = new ToolStripMenuItem(label);
+                    item.ToolTipText = "Asignar el color \u00ABAzul\u00BB (o el que sea) a " + c.Name + ". El color se guarda para este mando.";
                     item.Click += delegate { AskColor(captured); };
                     colorMenu.DropDownItems.Add(item);
                 }
+                AttachMenuToolTips(colorMenu.DropDown);
             };
             menu.Items.Add(colorMenu);
             menu.Items.Add(bluetooth);
@@ -2378,6 +2455,7 @@ namespace NivelBateriaPS
             menu.Items.Add(startupItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(exit);
+            AttachMenuToolTips(menu);
             return menu;
         }
 

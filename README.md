@@ -22,6 +22,7 @@ Más capturas en `Complemento\capturas\`:
 ![Explosión del botón de apagado (Medianoche)](Complemento/capturas/midnight_explode.png)
 ![Pulsación larga del botón de apagado (Plata)](Complemento/capturas/silver_hold.png)
 ![Explosión del botón de apagado (Plata)](Complemento/capturas/silver_explode.png)
+![Descripciones del menú contextual](Complemento/capturas/menu_tooltips.png)
 
 ## Características
 
@@ -44,7 +45,7 @@ Ejecuta `NivelBateriaPS.exe`. El widget aparece abajo a la derecha y muestra una
 - **Arrastrar** el widget con el ratón para moverlo; la posición se recuerda en `%APPDATA%\NivelBateriaPS\widget-position.txt`.
 - **Clic** (sin arrastrar) sobre el widget lo oculta; **doble clic** en el icono de la bandeja lo vuelve a mostrar.
 - **Botón de apagado rápido**: cada ficha con conexión Bluetooth muestra a la derecha un botón circular con el símbolo de encendido (las fichas solo USB no lo muestran). Mantenlo pulsado ~0,8 s: el botón se hincha con un anillo de progreso, explota y apaga el mando; si lo sueltas antes se cancela. No hay diálogo de confirmación ni mensaje posterior (solo se registra en `%TEMP%\NivelBateriaPS.log`) y la ficha desaparece sola cuando el mando se apaga. Pulsar este botón no arrastra ni oculta el widget.
-- **Clic derecho** sobre el widget o en la bandeja abre el menú contextual:
+- **Clic derecho** sobre el widget o en la bandeja abre el menú contextual (pasa el ratón por cada opción para ver su descripción):
   - Mostrar / ocultar
   - Color del mando
   - Abrir ajustes de Bluetooth
