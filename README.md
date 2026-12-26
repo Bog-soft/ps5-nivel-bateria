@@ -120,6 +120,12 @@ Los modos demo no tocan HID, no arrancan el sondeo y no escriben nada en `%APPDA
 - **Mismo usuario de Windows**: el apagado rápido por Bluetooth usa la radio Bluetooth de la sesión del usuario que ejecuta la aplicación, así que el mando debe estar emparejado y conectado por Bluetooth en ese mismo usuario de Windows. Los mandos conectados solo por USB no muestran el botón de apagado.
 - **Requisitos**: Windows con .NET Framework 4.x (incluido en Windows 10/11).
 
+## Windows SmartScreen
+
+Because this executable is distributed unsigned, Windows SmartScreen may show a "Windows protected your PC" warning the first time you run it. Choose **More info -> Run anyway**. The full source code is available in `Complemento/NivelBateriaPS.cs` so you can review it before running.
+
+SHA256 of `NivelBateriaPS.exe` (v1.0): `EA064E20082279F992AD13AB4E0F83DFEF55FB6F7F4793A24BE14930381407A2`
+
 ## License
 
 [MIT](LICENSE)
