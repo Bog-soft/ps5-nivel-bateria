@@ -133,7 +133,7 @@ SHA256 of `NivelBateriaPS.exe` (v1.1): `654A2CD7945761B9605CD371533FC358BE98E71A
 
 ## Acknowledgements
 
-This project was built with the help of **OpenCode** (open-source AI coding agent, [opencode.ai](https://opencode.ai), provided via OpenCode Go) and the following models served through OpenCode Go:
+This project was built with the help of **OpenCode** (open-source AI coding agent by Anomaly, [opencode.ai](https://opencode.ai), provided via OpenCode Go) and the following models served through OpenCode Go:
 
 - **Hy4.1 Flash** (`opencode-go/hy4-flash`) — Hunyuan / Tencent — orchestration.
 - **DeepSeek V4.1 Flash 1214** (`opencode-go/deepseek-v4.1-flash`) — DeepSeek — implementation.
@@ -145,7 +145,7 @@ Thanks to the OpenCode team and the teams behind these models.
 
 ## Agradecimientos
 
-Este proyecto se construyó con la ayuda de **OpenCode** (agente de programación con IA de código abierto, [opencode.ai](https://opencode.ai),proporcionado a través de OpenCode Go) y los siguientes modelos servidos mediante OpenCode Go:
+Este proyecto se construyó con la ayuda de **OpenCode** (agente de programación con IA de código abierto, [opencode.ai](https://opencode.ai), de Anomaly, proporcionado a través de OpenCode Go) y los siguientes modelos servidos mediante OpenCode Go:
 
 - **Hy4.1 Flash** (`opencode-go/hy4-flash`) — Hunyuan / Tencent — coordinación.
 - **DeepSeek V4.1 Flash 1214** (`opencode-go/deepseek-v4.1-flash`) — DeepSeek — implementación.
