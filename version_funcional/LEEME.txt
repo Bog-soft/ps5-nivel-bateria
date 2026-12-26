@@ -1,17 +1,124 @@
-﻿NIVEL DE BATERIA PS - VERSION FUNCIONAL
+﻿NIVEL DE BATERIA PS - VERSION FINAL RENOVADA (PS5 + macOS/Apple)
+=========================================================================
 
-USO
-- Ejecuta NivelBateriaPS.exe. No necesita instalacion.
-- Muestra los mandos DualSense conectados por USB o Bluetooth con su porcentaje.
-- Arrastra el widget con el raton. Clic derecho: menu (ajustes de Bluetooth, salir).
+QUÉ ES
+- Versión final renovada del widget NivelBateriaPS: estética inspirada en PlayStation 5
+  (halo azul, barra de luz inferior, símbolos PS, tema oscuro) y en MacBook / Apple / macOS
+  (tarjetas de cristal, tipografía Segoe UI Variable Display si está instalada, tema claro).
+- Mantiene toda la funcionalidad: detección HID de DualSense, DualSense Edge y DualShock 4
+  (USB y Bluetooth), MAC, colores por mando, posición recordada, selector de color, bandeja,
+  inicio automático con Windows, autoprueba (--test), diagnóstico (--list) y registro en
+  %TEMP%\NivelBateriaPS.log.
+- Botón de apagado rápido del mando en cada ficha con conexión Bluetooth (ver "APAGADO RÁPIDO").
+
+TEMAS
+- "Medianoche" (clave "midnight"): tema PS5, oscuro, por defecto.
+- "Plata" (clave "silver"): tema MacBook/Apple, claro.
+- Se intercambian al instante desde el menú contextual (clic derecho): "Tema claro (Plata)".
+- El tema elegido se guarda en %APPDATA%\NivelBateriaPS\theme.txt (contenido exacto "midnight"
+  o "silver"; si no existe o no es válido se usa "midnight").
+
+APAGADO RÁPIDO DEL MANDO
+- Cada ficha con conexión Bluetooth (o "USB + Bluetooth") muestra a la derecha un botón
+  circular con el símbolo de encendido; las fichas conectadas solo por USB no lo muestran.
+- Se mantiene pulsado el botón unos 0,8 s (800 ms): el botón se hincha, se tiñe de rojo y
+  dibuja un anillo de progreso. Al completar la pulsación el botón "explota" (anillo expansivo
+  y partículas durante 450 ms) y se apaga el mando. Si se suelta antes de tiempo, o se saca el
+  puntero del botón, se cancela y no se apaga nada.
+- No hay diálogo de confirmación ni mensaje posterior: el resultado solo se registra en
+  %TEMP%\NivelBateriaPS.log (líneas "Apagar mando: ...").
+- Cómo se apaga:
+  - DualSense (PS5) / DualSense Edge por Bluetooth: envía el feature report 0x08
+    ("Bluetooth control") de 47 bytes: [0]=0x08, [1]=0x02 (apagado) y CRC32 en los bytes
+    43..46 (little-endian; semilla 0x53 sobre los bytes 0..42). Para este paquete el CRC es
+    0x74E22FD1 => bytes D1 2F E2 74. El buffer mide max(47, FeatureReportByteLength) con tope
+    4096. Si el feature report falla, se usa la desconexión Bluetooth como respaldo.
+  - DualShock 4 (PS4) por Bluetooth: pide a la radio Bluetooth de Windows que suelte el enlace
+    con IOCTL_BTH_DISCONNECT_DEVICE (0x41000C), pasando la MAC del mando como entero de 48
+    bits (p.ej. 1C:96:5A:A4:AA:22 -> 0x1C965AA4AA22). Al soltarse el enlace, el mando se apaga.
+- Tras apagarse, el lector HID recibe error y la ficha desaparece sola del widget. El mando
+  vuelve a aparecer cuando se enciende y reconecta.
+- En modo demo no se toca HID: la pulsación y el apagado se simulan y solo se escribe
+  "Apagar mando (demo): <mando> - no se apaga ningun mando real" en el registro (la ficha
+  permanece para poder ver la explosión).
+
+MODO DEMO Y PRUEBAS VISUALES
+- NivelBateriaPS.exe --demo
+    Muestra 3 mandos sintéticos: DualSense (Blanco, Bluetooth, 82%, Descargando),
+    DualShock 4 (Azul, USB, 45%, Cargando) y DualSense Edge (Rosa, Bluetooth, 15%, Descargando).
+- NivelBateriaPS.exe --demo=full
+    Los 3 anteriores + un cuarto mando: DualShock 4 (Negro, USB + Bluetooth, 100%, Cargado).
+- NivelBateriaPS.exe --demo=empty
+    Sin mandos (estado vacío: "Esperando tu mando").
+- NivelBateriaPS.exe --demo=picker
+    1 mando sintético (DualSense Azul) y abre el selector de color al arrancar.
+- NivelBateriaPS.exe --demo=power
+    1 mando sintético (DualShock 4 Azul, Bluetooth, 95%, Descargando) e inicia automáticamente
+    la animación de pulsación larga del botón de apagado: a ~0,4 s se ve el botón hinchado con
+    el anillo de progreso y a ~0,9 s la explosión. En modo demo no se apaga nada real: solo se
+    escribe en el registro y la ficha permanece.
+- NivelBateriaPS.exe --theme=midnight|silver
+    Fuerza el tema en memoria (no lo guarda en theme.txt).
+- Se pueden combinar, por ejemplo: NivelBateriaPS.exe --demo=full --theme=silver
+- En modo demo no se toca HID (no se llama a HidManager.Sync ni se arranca el sondeo) y no se
+  guarda posición, ni colores, ni tema: no se escribe nada en %APPDATA%\NivelBateriaPS.
+  El widget ignora la posición guardada y se coloca abajo a la derecha (margen de 16 px).
+- Las capturas de las variantes están en la carpeta capturas\ :
+    midnight_demo.png, silver_demo.png, midnight_full.png, silver_full.png,
+    midnight_empty.png, silver_empty.png, midnight_picker.png, silver_picker.png,
+    midnight_hold.png, midnight_explode.png, silver_hold.png, silver_explode.png
+    y midnight_live.png (aplicación real con un mando conectado).
+
+USO NORMAL
+- Ejecuta NivelBateriaPS.exe. No necesita instalación (.NET Framework 4.x).
+- Muestra los mandos DualSense (PS5), DualSense Edge y DualShock 4 (PS4) conectados por USB o
+  Bluetooth con su porcentaje.
+- DualShock 4 por Bluetooth: probado en Windows 11 (PID 05C4 y PID 09CC; el descriptor declara
+  547 bytes y se lee el reporte 0x11).
+- La MAC se lee del dispositivo Bluetooth padre (o del feature report por USB), así el mismo
+  mando por USB y Bluetooth se muestra una sola vez y recuerda su color.
+- Arrastra el widget con el ratón. Clic sin arrastrar lo oculta; doble clic en la bandeja lo
+  muestra. Clic derecho: menú (Mostrar / ocultar, Color del mando, Abrir ajustes de Bluetooth,
+  Tema claro (Plata), Iniciar con Windows, Salir).
+- El botón circular de encendido de cada ficha (solo si el mando está conectado por Bluetooth)
+  inicia el apagado: mantén pulsado ~0,8 s para que el botón se hinche, explote y apague el
+  mando; si sueltas antes se cancela. Pulsarlo no arrastra ni oculta el widget.
+- "Iniciar con Windows": al marcarlo se añade la app a
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Run (valor "NivelBateriaPS") con la ruta del
+  ejecutable entrecomillada y la app arranca automáticamente con Windows; al desmarcarlo se
+  elimina ese valor. En modo demo el ítem está deshabilitado para no escribir en el registro.
+- La posición del widget se recuerda en %APPDATA%\NivelBateriaPS\widget-position.txt; los
+  colores en controller-colors.txt; el tema en theme.txt.
 - Para llevarlo a otro PC solo hace falta NivelBateriaPS.exe.
 
-CODIGO
-- codigo\NivelBateriaPS.cs es el fuente completo (C#, sin dependencias).
-- Compilar con: csc /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll NivelBateriaPS.cs
-- Autoprueba: NivelBateriaPS.exe --test (sin mandos, solo comprueba el lector de reportes).
+CÓDIGO
+- NivelBateriaPS.cs es el fuente completo (C#, sin dependencias externas; solo
+  System.Windows.Forms, System.Drawing y Microsoft.Win32 de mscorlib).
+- Compilar desde esta carpeta con:
+  C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /win32icon:PS5.ico /resource:PS5.ico,PS5.ico /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /out:NivelBateriaPS.exe NivelBateriaPS.cs
+  (sin /win32icon y /resource se pierden el icono de bandeja y el dibujo del mando del estado vacío).
+- Autoprueba: NivelBateriaPS.exe --test (35 pruebas; debe terminar con AUTOPRUEBA OK)
+- Diagnóstico de interfaces HID: NivelBateriaPS.exe --list
+- Esta carpeta (Battery Level PS4-PS5 Final) es la versión final renovada PS5 + macOS/Apple,
+  lista para publicar en GitHub. Incluye README.md con la documentación y las capturas.
 
 LIMITACIONES
-- DualShock 4 y DualSense Edge: soportados en el codigo pero sin probar con hardware real.
-- Bluetooth: el mando debe enviar el reporte extendido (0x31). Si un mando muestra "Bateria no disponible", reconectalo.
-- Registro de depuracion en %TEMP%\NivelBateriaPS.log.
+- Hardware probado: DualShock 4 por Bluetooth en Windows 11 (PID 05C4), incluido el apagado
+  rápido por desconexión Bluetooth (IOCTL_BTH_DISCONNECT_DEVICE): el enlace se suelta, la
+  interfaz HID desaparece y la ficha se retira del widget.
+- NO probado con hardware real en esta máquina: DualSense y DualSense Edge (no hay ningún
+  DualSense físico conectado) y DualShock 4 por USB. Las rutas PS5 (PID 0x0CE6 DualSense y
+  0x0DF2 DualSense Edge, parser de batería, etiquetado de conexión Bluetooth, MAC por padre
+  BTHENUM/feature 0x09 y apagado por feature report 0x08 con CRC32) están cubiertas por código
+  y autopruebas sintéticas; la prueba en vivo con un mando PS5 queda pendiente de conectar uno.
+- El apagado rápido por Bluetooth usa la radio Bluetooth de Windows: el mando debe estar
+  emparejado y conectado por Bluetooth en el mismo usuario de Windows que ejecuta la
+  aplicación (el emparejamiento Bluetooth es por usuario). Los mandos conectados solo por USB
+  no muestran el botón de apagado.
+- Bluetooth: el mando debe enviar el reporte extendido (0x31 en DualSense, 0x11 en DualShock 4).
+  El widget reintenta pedir el reporte extendido cada 2 s mientras reciba el modo simple
+  (0x31 en DualSense, 0x11 en DualShock 4).
+- Solo se detectan PIDs Sony (054C). Mandos de terceros con otro PID no se detectan.
+- DPI: aware del DPI del sistema (nítido en el monitor principal). En monitores con DPI distinto
+  al principal Windows puede escalar el widget por bitmap.
+- Registro de depuración en %TEMP%\NivelBateriaPS.log.
